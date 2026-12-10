@@ -1,0 +1,34 @@
+check_id,cis_v5_requirement,scope,service,severity,coverage,description,remediation
+IAM.4,1.3,global,IAM,CRITICAL,mapped,Root access keys absent,Remove root access keys after reviewing dependencies.
+IAM.9,1.4,global,IAM,CRITICAL,mapped,Root MFA,Configure root MFA or verify centralized root credential removal.
+IAM.15,1.7,global,IAM,MEDIUM,mapped,Password length at least 14,Set the account IAM password minimum to at least 14 characters.
+IAM.16,1.8,global,IAM,MEDIUM,mapped,Password reuse prevention,Configure password history of 24 passwords.
+IAM.5,1.9,global,IAM,HIGH,mapped,Console IAM users require MFA,Enroll console users in MFA; remove unused console passwords.
+IAM.3,1.13,global,IAM,HIGH,mapped,Active access key age,Rotate active access keys within 90 days; prefer temporary credentials.
+IAM.2,1.14,global,IAM,MEDIUM,mapped,No policies directly attached to IAM users,Assign permissions through groups or roles instead.
+IAM.28,1.19,regional,IAM,MEDIUM,mapped,External access analyzer enabled,Enable an account- or organization-level external access analyzer.
+S3.1,2.1.4,global,S3,HIGH,partial,Bucket public-access blocks,Enable all four public access protections; review account-level enforcement.
+S3.PUBLIC,,global,S3,HIGH,supplementary,Public bucket policy or ACL indicators,Investigate public policy/ACL grants; apply public access blocks.
+S3.20,2.1.2,global,S3,MEDIUM,mapped,Bucket MFA delete,Assess versioning and MFA delete requirements; configure where applicable.
+S3.ACCOUNT,,global,S3,HIGH,supplementary,Account public access block,Enable all four account public access blocks.
+EC2.53,5.3,regional,EC2,HIGH,partial,Public IPv4 SSH/RDP exposure,Restrict administrative ingress to approved private sources.
+EC2.54,5.4,regional,EC2,HIGH,partial,Public IPv6 SSH/RDP exposure,Restrict administrative ingress to approved IPv6 sources.
+EC2.2,5.5,regional,EC2,HIGH,mapped,Default security groups empty,Migrate workloads to dedicated security groups and remove default group rules.
+EC2.7,5.1.1,regional,EC2,MEDIUM,mapped,EBS default encryption,Enable EBS encryption by default in this region.
+EBS.ENCRYPT,,regional,EC2,HIGH,supplementary,Existing EBS volumes encrypted,Plan encrypted volume migration using snapshots and backups.
+EC2.8,5.7,regional,EC2,HIGH,mapped,IMDSv2 required,Require IMDSv2 tokens after checking workload compatibility.
+EC2.6,3.7,regional,VPC,MEDIUM,mapped,VPC reject flow logging,Enable VPC-level flow logging for rejected or all traffic.
+EFS.8,2.3.1,regional,EFS,HIGH,mapped,EFS data encryption,Migrate unencrypted file systems to encrypted replacements.
+RDS.2,2.2.3,regional,RDS,HIGH,mapped,RDS public access disabled,Use private subnets and disable public accessibility.
+RDS.3,2.2.1,regional,RDS,HIGH,mapped,RDS storage encryption,Plan encrypted snapshot restore/migration.
+RDS.13,2.2.2,regional,RDS,MEDIUM,mapped,RDS automatic minor upgrades,Enable automatic minor upgrades with a maintenance window.
+KMS.4,3.6,regional,KMS,MEDIUM,mapped,Eligible customer KMS key rotation,Enable automatic rotation for eligible symmetric customer-managed keys.
+CloudTrail.1,3.1,regional,CloudTrail,HIGH,mapped,Active multi-region management event trail,Enable a multi-region trail recording read and write management events.
+CloudTrail.2,3.5,regional,CloudTrail,HIGH,mapped,CloudTrail KMS encryption,Configure a suitable KMS key for CloudTrail log encryption.
+CloudTrail.4,3.2,regional,CloudTrail,MEDIUM,mapped,CloudTrail log integrity validation,Enable CloudTrail log file validation.
+CloudTrail.7,3.4,regional,CloudTrail,MEDIUM,mapped,CloudTrail bucket access logging,Enable server access logging on the trail destination bucket.
+Config.1,3.3,regional,Config,HIGH,partial,AWS Config recording active,Enable continuous resource recording using the AWS Config service-linked role.
+SecurityHub.ENABLED,,regional,SecurityHub,MEDIUM,supplementary,Security Hub enabled,Enable Security Hub CSPM and review enabled standards.
+EC2.21,5.2,regional,VPC,HIGH,partial,Network ACL public IPv4 administration rules,Review ACL rule ordering and restrict public SSH/RDP access.
+IAM.26,1.18,global,IAM,MEDIUM,mapped,IAM server certificate expiration,Replace expired certificates and remove obsolete IAM certificates.
+IAM.22,1.11,global,IAM,HIGH,partial,Unused active IAM access keys,Deactivate unused keys following dependency review; verify unused console credentials separately.

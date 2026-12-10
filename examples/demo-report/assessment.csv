@@ -1,0 +1,34 @@
+control_id,cis_v5,coverage,service,severity,region,resource,status,title,evidence,remediation
+IAM.4,1.3,mapped,IAM,CRITICAL,global,demo-resource-01,FAIL,Root access keys absent,Synthetic example only; no AWS API called,Remove root access keys after reviewing dependencies.
+IAM.9,1.4,mapped,IAM,CRITICAL,global,demo-resource-02,PASS,Root MFA,Synthetic example only; no AWS API called,Configure root MFA or verify centralized root credential removal.
+IAM.15,1.7,mapped,IAM,MEDIUM,global,demo-resource-03,ERROR,Password length at least 14,Synthetic example only; no AWS API called,Set the account IAM password minimum to at least 14 characters.
+IAM.16,1.8,mapped,IAM,MEDIUM,global,demo-resource-04,MANUAL,Password reuse prevention,Synthetic example only; no AWS API called,Configure password history of 24 passwords.
+IAM.5,1.9,mapped,IAM,HIGH,global,demo-resource-05,NOT_APPLICABLE,Console IAM users require MFA,Synthetic example only; no AWS API called,Enroll console users in MFA; remove unused console passwords.
+IAM.3,1.13,mapped,IAM,HIGH,global,demo-resource-06,FAIL,Active access key age,Synthetic example only; no AWS API called,Rotate active access keys within 90 days; prefer temporary credentials.
+IAM.2,1.14,mapped,IAM,MEDIUM,global,demo-resource-07,PASS,No policies directly attached to IAM users,Synthetic example only; no AWS API called,Assign permissions through groups or roles instead.
+IAM.28,1.19,mapped,IAM,MEDIUM,eu-west-1,demo-resource-08,ERROR,External access analyzer enabled,Synthetic example only; no AWS API called,Enable an account- or organization-level external access analyzer.
+S3.1,2.1.4,partial,S3,HIGH,global,demo-resource-09,MANUAL,Bucket public-access blocks,Synthetic example only; no AWS API called,Enable all four public access protections; review account-level enforcement.
+S3.PUBLIC,,supplementary,S3,HIGH,global,demo-resource-10,NOT_APPLICABLE,Public bucket policy or ACL indicators,Synthetic example only; no AWS API called,Investigate public policy/ACL grants; apply public access blocks.
+S3.20,2.1.2,mapped,S3,MEDIUM,global,demo-resource-11,FAIL,Bucket MFA delete,Synthetic example only; no AWS API called,Assess versioning and MFA delete requirements; configure where applicable.
+S3.ACCOUNT,,supplementary,S3,HIGH,global,demo-resource-12,PASS,Account public access block,Synthetic example only; no AWS API called,Enable all four account public access blocks.
+EC2.53,5.3,partial,EC2,HIGH,eu-west-1,demo-resource-13,ERROR,Public IPv4 SSH/RDP exposure,Synthetic example only; no AWS API called,Restrict administrative ingress to approved private sources.
+EC2.54,5.4,partial,EC2,HIGH,eu-west-1,demo-resource-14,MANUAL,Public IPv6 SSH/RDP exposure,Synthetic example only; no AWS API called,Restrict administrative ingress to approved IPv6 sources.
+EC2.2,5.5,mapped,EC2,HIGH,eu-west-1,demo-resource-15,NOT_APPLICABLE,Default security groups empty,Synthetic example only; no AWS API called,Migrate workloads to dedicated security groups and remove default group rules.
+EC2.7,5.1.1,mapped,EC2,MEDIUM,eu-west-1,demo-resource-16,FAIL,EBS default encryption,Synthetic example only; no AWS API called,Enable EBS encryption by default in this region.
+EBS.ENCRYPT,,supplementary,EC2,HIGH,eu-west-1,demo-resource-17,PASS,Existing EBS volumes encrypted,Synthetic example only; no AWS API called,Plan encrypted volume migration using snapshots and backups.
+EC2.8,5.7,mapped,EC2,HIGH,eu-west-1,demo-resource-18,ERROR,IMDSv2 required,Synthetic example only; no AWS API called,Require IMDSv2 tokens after checking workload compatibility.
+EC2.6,3.7,mapped,VPC,MEDIUM,eu-west-1,demo-resource-19,MANUAL,VPC reject flow logging,Synthetic example only; no AWS API called,Enable VPC-level flow logging for rejected or all traffic.
+EFS.8,2.3.1,mapped,EFS,HIGH,eu-west-1,demo-resource-20,NOT_APPLICABLE,EFS data encryption,Synthetic example only; no AWS API called,Migrate unencrypted file systems to encrypted replacements.
+RDS.2,2.2.3,mapped,RDS,HIGH,eu-west-1,demo-resource-21,FAIL,RDS public access disabled,Synthetic example only; no AWS API called,Use private subnets and disable public accessibility.
+RDS.3,2.2.1,mapped,RDS,HIGH,eu-west-1,demo-resource-22,PASS,RDS storage encryption,Synthetic example only; no AWS API called,Plan encrypted snapshot restore/migration.
+RDS.13,2.2.2,mapped,RDS,MEDIUM,eu-west-1,demo-resource-23,ERROR,RDS automatic minor upgrades,Synthetic example only; no AWS API called,Enable automatic minor upgrades with a maintenance window.
+KMS.4,3.6,mapped,KMS,MEDIUM,eu-west-1,demo-resource-24,MANUAL,Eligible customer KMS key rotation,Synthetic example only; no AWS API called,Enable automatic rotation for eligible symmetric customer-managed keys.
+CloudTrail.1,3.1,mapped,CloudTrail,HIGH,eu-west-1,demo-resource-25,NOT_APPLICABLE,Active multi-region management event trail,Synthetic example only; no AWS API called,Enable a multi-region trail recording read and write management events.
+CloudTrail.2,3.5,mapped,CloudTrail,HIGH,eu-west-1,demo-resource-26,FAIL,CloudTrail KMS encryption,Synthetic example only; no AWS API called,Configure a suitable KMS key for CloudTrail log encryption.
+CloudTrail.4,3.2,mapped,CloudTrail,MEDIUM,eu-west-1,demo-resource-27,PASS,CloudTrail log integrity validation,Synthetic example only; no AWS API called,Enable CloudTrail log file validation.
+CloudTrail.7,3.4,mapped,CloudTrail,MEDIUM,eu-west-1,demo-resource-28,ERROR,CloudTrail bucket access logging,Synthetic example only; no AWS API called,Enable server access logging on the trail destination bucket.
+Config.1,3.3,partial,Config,HIGH,eu-west-1,demo-resource-29,MANUAL,AWS Config recording active,Synthetic example only; no AWS API called,Enable continuous resource recording using the AWS Config service-linked role.
+SecurityHub.ENABLED,,supplementary,SecurityHub,MEDIUM,eu-west-1,demo-resource-30,NOT_APPLICABLE,Security Hub enabled,Synthetic example only; no AWS API called,Enable Security Hub CSPM and review enabled standards.
+EC2.21,5.2,partial,VPC,HIGH,eu-west-1,demo-resource-31,FAIL,Network ACL public IPv4 administration rules,Synthetic example only; no AWS API called,Review ACL rule ordering and restrict public SSH/RDP access.
+IAM.26,1.18,mapped,IAM,MEDIUM,global,demo-resource-32,PASS,IAM server certificate expiration,Synthetic example only; no AWS API called,Replace expired certificates and remove obsolete IAM certificates.
+IAM.22,1.11,partial,IAM,HIGH,global,demo-resource-33,ERROR,Unused active IAM access keys,Synthetic example only; no AWS API called,Deactivate unused keys following dependency review; verify unused console credentials separately.
