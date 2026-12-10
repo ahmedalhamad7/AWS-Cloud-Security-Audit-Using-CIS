@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "aws-cloud-security-auditor"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = ["boto3>=1.35,<2"]
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+[project.scripts]
+aws-audit = "aws_auditor.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
